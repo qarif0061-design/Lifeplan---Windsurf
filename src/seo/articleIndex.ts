@@ -18,6 +18,23 @@ export const ARTICLE_DATES = {
   updated: "2026-10-24",
 };
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export type ArticleDates = { published: string; updated: string };
+
+/**
+ * Visible byline, Article JSON-LD and sitemap lastmod dates.
+ * Markdown blog posts use their frontmatter `date`. Older non-markdown articles
+ * keep the shared ARTICLE_DATES unless a real per-article date is added later.
+ */
+export const getArticleDates = (slug: string): ArticleDates => {
+  const post = getBlogPost(slug);
+  if (post?.date && ISO_DATE.test(post.date)) {
+    return { published: post.date, updated: post.date };
+  }
+  return ARTICLE_DATES;
+};
+
 const NOINDEX = new Set<string>(noindexPaths as string[]);
 
 
@@ -120,23 +137,21 @@ export const getArticleTitle = (slug: string): string | undefined =>
   getPillarBySlug(slug)?.title ?? getBlogPost(slug)?.title ?? CONTENT[slug]?.title;
 
 /** All articles that get a prerendered HTML page (pillars + hand-written + role articles). */
-export const listArticleEntries = (): { slug: string; title: string; noIndex: boolean }[] => {
+export const listArticleEntries = (): { slug: string; title: string; noIndex: boolean; lastmod: string }[] => {
   const seen = new Set<string>();
-  const out: { slug: string; title: string; noIndex: boolean }[] = [];
-  for (const p of PILLARS) {
-    if (seen.has(p.slug)) continue;
-    seen.add(p.slug);
-    out.push({ slug: p.slug, title: TITLE_OVERRIDES[p.slug] ?? p.title, noIndex: isNoindexPath(`/articles/${p.slug}`) });
-  }
-  for (const p of BLOG_POSTS) {
-    if (seen.has(p.slug)) continue;
-    seen.add(p.slug);
-    out.push({ slug: p.slug, title: TITLE_OVERRIDES[p.slug] ?? p.title, noIndex: isNoindexPath(`/articles/${p.slug}`) });
-  }
-  for (const [slug, a] of Object.entries(CONTENT)) {
-    if (seen.has(slug)) continue;
+  const out: { slug: string; title: string; noIndex: boolean; lastmod: string }[] = [];
+  const push = (slug: string, title: string) => {
+    if (seen.has(slug)) return;
     seen.add(slug);
-    out.push({ slug, title: TITLE_OVERRIDES[slug] ?? a.title, noIndex: isNoindexPath(`/articles/${slug}`) });
-  }
+    out.push({
+      slug,
+      title: TITLE_OVERRIDES[slug] ?? title,
+      noIndex: isNoindexPath(`/articles/${slug}`),
+      lastmod: getArticleDates(slug).updated,
+    });
+  };
+  for (const p of PILLARS) push(p.slug, p.title);
+  for (const p of BLOG_POSTS) push(p.slug, p.title);
+  for (const [slug, a] of Object.entries(CONTENT)) push(slug, a.title);
   return out;
 };

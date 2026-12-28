@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useUser } from "@/contexts/UserContext";
-import { ArrowLeft, Bell, Settings } from "lucide-react";
+import { ArrowLeft, Bell, Menu, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
 import { subscribePendingInvites } from "@/firebase/accountability";
 import { Link } from "react-router-dom";
 import Logomark from "@/components/Logomark";
 
-const TopHeader = () => {
+const TopHeader = ({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) => {
   const { user } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
@@ -43,6 +43,18 @@ const TopHeader = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
+            {onOpenMobileNav && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-full shrink-0 md:hidden"
+                onClick={onOpenMobileNav}
+                aria-label="Open menu"
+              >
+                <Menu className="w-4 h-4" />
+              </Button>
+            )}
             {showBack && (
               <Button
                 type="button"

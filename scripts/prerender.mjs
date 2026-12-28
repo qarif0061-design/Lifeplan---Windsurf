@@ -134,7 +134,9 @@ const main = async () => {
   ];
 
   const sitemap = [];
-  const articlesDate = "2026-10-24";
+  const articleLastmod = new Map(
+    listArticleEntries().map((a) => [`/articles/${a.slug}`, a.lastmod || "2026-10-24"]),
+  );
   const problems = [];
   let count = 0;
 
@@ -180,7 +182,7 @@ const main = async () => {
       .sort((a, b) => a.loc.localeCompare(b.loc))
       .map(({ loc, route }) => {
         let lastmod;
-        if (route.startsWith("/articles/")) lastmod = articlesDate;
+        if (route.startsWith("/articles/")) lastmod = articleLastmod.get(route) || "2026-10-24";
         else {
           const src = route === "/" ? "src/pages/Landing.tsx" : pageSource(route);
           lastmod = src ? gitDate([src]) : undefined;

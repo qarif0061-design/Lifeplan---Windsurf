@@ -2,7 +2,7 @@ import Layout from "@/components/Layout";
 import { Link, useParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import NotFound from "./NotFound";
-import { resolveArticle, getArticleTitle, ARTICLE_AUTHOR, ARTICLE_DATES, SITE_URL } from "@/seo/articleIndex";
+import { resolveArticle, getArticleTitle, getArticleDates, ARTICLE_AUTHOR, SITE_URL } from "@/seo/articleIndex";
 import { prepareBody, renderMarkdown, summarize } from "@/seo/markdown";
 import { SMART_GOALS_HUB_SLUGS } from "@/seo/smartGoalsHub";
 
@@ -53,6 +53,7 @@ const ArticleDetails = () => {
     `${article.title}: practical steps, examples and a simple way to track progress with Lifeplans.`,
   );
   const url = `${SITE_URL}${article.canonicalPath}`;
+  const dates = getArticleDates(article.slug);
   const relatedSlugs = Array.from(new Set([...article.relatedSlugs, ...relatedFromBody]))
     .filter((s) => s !== article.slug && getArticleTitle(s))
     .slice(0, 6);
@@ -64,8 +65,8 @@ const ArticleDetails = () => {
     url,
     description,
     mainEntityOfPage: url,
-    datePublished: ARTICLE_DATES.published,
-    dateModified: ARTICLE_DATES.updated,
+    datePublished: dates.published,
+    dateModified: dates.updated,
     author: { "@type": "Organization", name: ARTICLE_AUTHOR.name, url: ARTICLE_AUTHOR.url },
     publisher: { "@type": "Organization", name: "Lifeplans", url: SITE_URL },
   };
@@ -89,8 +90,8 @@ const ArticleDetails = () => {
           <h1 className="text-3xl font-bold text-foreground">{article.title}</h1>
           <p className="text-sm text-muted-foreground">
             By <Link to="/about#editorial-team" className="underline">{ARTICLE_AUTHOR.name}</Link>
-            {" · "}Published <time dateTime={ARTICLE_DATES.published}>{formatDate(ARTICLE_DATES.published)}</time>
-            {" · "}Updated <time dateTime={ARTICLE_DATES.updated}>{formatDate(ARTICLE_DATES.updated)}</time>
+            {" · "}Published <time dateTime={dates.published}>{formatDate(dates.published)}</time>
+            {" · "}Updated <time dateTime={dates.updated}>{formatDate(dates.updated)}</time>
           </p>
         </header>
 
@@ -105,7 +106,7 @@ const ArticleDetails = () => {
           <SupportingCard pillarSlug={article.supportingPillar.slug} pillarTitle={article.supportingPillar.title} />
         )}
 
-        <div className="rounded-[2rem] border border-border bg-card p-8 shadow-sm">
+        <div className="rounded-[2rem] border border-border bg-card p-5 sm:p-8 shadow-sm">
           <div className="space-y-3">{renderMarkdown(body)}</div>
         </div>
 
