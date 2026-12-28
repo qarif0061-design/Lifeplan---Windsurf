@@ -4520,95 +4520,95 @@
     },
     {
       "source": "/dashboard",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/goals",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/goals/:id",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/auth",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/settings",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/insights",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/profile",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/billing/:path*",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/check-in",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/planning",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/weekly-planner",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/strategy",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/social",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/daily-planner",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/daily-planner/history",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/admin",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/progress/:publicId",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/referrals",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/accountability",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/challenges",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/challenge/:inviteCode",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/custom-planner",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/templates",
-      "destination": "/app-shell.html"
+      "destination": "/app-shell"
     }
   ],
   "headers": [
